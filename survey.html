@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>출시 전 내부 품평 설문</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F4F5;--surface:#fff;--ink:#2B2B2E;--mute:#66666B;--accent:#A50034;--on:#fff;--soft:#F7E6EB;--line:#DCDCDF;--err:#B45309;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A1A1C;--surface:#242427;--ink:#F1F1F2;--mute:#A3A3A8;--accent:#E0668A;--on:#1A1A1C;--soft:#3A2229;--line:#38383C;--err:#F0A04B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1A1A1C;--surface:#242427;--ink:#F1F1F2;--mute:#A3A3A8;--accent:#E0668A;--on:#1A1A1C;--soft:#3A2229;--line:#38383C;--err:#F0A04B;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;border-top:8px solid var(--accent);background:var(--bg);color:var(--ink);font:400 16px/1.7 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:0 20px 80px}
+h1,h2,h3{font-family:"Noto Serif KR",serif;word-break:keep-all}
+.hero{padding:56px 0 32px;border-bottom:2px solid var(--accent)}
+h1{font-size:clamp(30px,7vw,46px);line-height:1.25;margin:0 0 16px;letter-spacing:-.02em}
+.lead{color:var(--mute);margin:0;word-break:keep-all}
+.intro{padding:28px 0;border-bottom:1px solid var(--line)}
+.intro h2{font-size:20px;line-height:1.4;margin:0 0 12px}
+.intro p{margin:8px 0;word-break:keep-all}
+.intro ul{padding-left:20px;margin:12px 0}
+.intro .note{background:var(--soft);padding:14px 16px;border-radius:10px;margin:16px 0}
+.sec{padding:36px 0 8px}
+.sec>h2{display:flex;gap:12px;align-items:baseline;font-size:22px;line-height:1.4;margin:0 0 4px}
+.sec>h2 span{color:var(--accent);font-size:18px}
+.sub{color:var(--mute);margin:0 0 8px;font-size:15px;word-break:keep-all}
+fieldset{border:0;margin:0;padding:24px 0;border-top:1px solid var(--line);min-width:0}
+legend{padding:0;font-weight:500;margin-bottom:12px;word-break:keep-all}
+legend b{color:var(--accent);margin-right:6px}
+legend small{color:var(--mute);font-weight:400;margin-left:8px;font-size:14px}
+.opts{display:grid;gap:8px}
+.opt{display:block;position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);transition:background .15s,border-color .15s;word-break:keep-all}
+.opt span::before{content:"";flex:none;width:18px;height:18px;border:2px solid var(--mute);border-radius:50%}
+fieldset[data-type=multi] .opt span::before{border-radius:4px}
+.opt input:checked+span{background:var(--soft);border-color:var(--accent)}
+.opt input:checked+span::before{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px var(--soft)}
+.opt input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+textarea,.other,.line{width:100%;font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);resize:vertical}
+.other{margin-top:8px}
+.other[hidden],[hidden]{display:none!important}
+fieldset.miss{border-top-color:var(--err)}
+fieldset.miss legend{color:var(--err)}
+fieldset.miss::after{content:"이 문항에 답해 주세요.";display:block;margin-top:10px;color:var(--err);font-size:14px}
+.tabs{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{font:inherit;font-weight:500;padding:12px 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs button:focus-visible{outline:3px solid var(--accent)}
+.tabs small{margin-left:6px;color:var(--accent)}
+.panel h3{font-size:18px;margin:24px 0 0}
+.bar{margin-top:40px;padding-top:24px;border-top:2px solid var(--ink);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar p{margin:0;color:var(--mute)}
+.btn{font:inherit;font-weight:700;padding:14px 28px;border:0;border-radius:999px;background:var(--accent);color:var(--on);cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.done{padding:96px 0 40px}
+.done h2{font-size:28px;margin:0 0 12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<h1>출시 전 내부 품평 설문</h1>
+<p class="lead">프라임워터, 세럼, 크림을 직접 써 보고 느낀 점을 남겨 주세요. 출시 전에 고칠 점을 찾는 데 활용합니다.</p>
+</header>
+<div class="intro" id="intro">
+<h2>품평에 참여해 주셔서 감사합니다.</h2>
+<p>설문은 세 부분으로 이루어져 있습니다.</p>
+<ul>
+<li><b>평가자 기본 정보</b>: 소속, 이름, 연령대, 피부 타입, 평소 피부 고민</li>
+<li><b>제품별 사용감 평가</b>: 제품마다 흡수감, 끈적임, 보습감, 불편사항</li>
+<li><b>4주 사용 후 종합 평가</b>: 피부 변화와 만족도</li>
+</ul>
+<p class="note">좋은 점만큼 아쉬운 점이 중요합니다. 느낀 그대로 솔직하게 답해 주세요. 써 보지 않은 제품은 비워 두어도 됩니다.</p>
+<p><b>응답 기준</b>: 각 문항에서 사용 경험과 가장 가까운 항목을 선택해 주세요.</p>
+</div>
+<form id="f" novalidate></form>
+<div class="done" id="doneBox" hidden>
+<h2>응답을 완료했습니다.</h2>
+<p>소중한 의견 감사합니다. 남겨 주신 내용은 출시 전 제품 개선에 활용됩니다.</p>
+</div>
+</main>
+<script>
+const PR=['프라임워터','세럼','크림'];
+const Q=(k,n,t,type,o,x={})=>({k,n,t,type,o,...x});
+const A=[
+Q('dept',0,'소속 부서를 입력해 주세요.','line',0,{r:1}),
+Q('name',0,'이름을 입력해 주세요.','line',0,{r:1}),
+Q('age',0,'연령대를 선택해 주세요.','one',['20대','30대','40대','50대 이상'],{r:1}),
+Q('q1',1,'본인의 피부 타입은 무엇입니까?','one',['건성','지성','복합성','중성','잘 모르겠음'],{r:1}),
+Q('q2',2,'평소 피부 고민은 무엇입니까?','multi',['건조함 및 피부 당김','피부 붉은기','민감함 및 자극','과도한 유분','피부 트러블','피부결','특별한 고민 없음'],{r:1,h:'복수 선택',ex:'특별한 고민 없음'})];
+const B=[
+Q('q3',3,'제품 사용 시 흡수감은 어떠했습니까?','one',['빠르게 흡수됨','적당한 속도로 흡수됨','흡수가 느리거나 피부에 남는 느낌']),
+Q('q4',4,'제품 사용 후 끈적임은 어떠했습니까?','one',['거의 느껴지지 않음','약간 있으나 불편하지 않음','끈적임으로 인해 사용이 불편함']),
+Q('q5',5,'제품 사용 후 보습감은 어떠했습니까?','one',['충분한 보습감이 느껴짐','적당한 보습감이 느껴짐','보습감이 부족하게 느껴짐']),
+Q('q6',6,'제품 사용 중 피부 불편사항이 있었습니까?','multi',['없음','따가움','가려움','붉은기','피부 당김','트러블','기타'],{h:'복수 선택',ex:'없음'}),
+Q('q7',7,'제품 사용 시 좋았던 점','text',0,{h:'선택'}),
+Q('q8',8,'제품 사용 시 아쉬웠던 점','text',0,{h:'선택'})];
+const C=[
+Q('q9',9,'사용 전과 비교하여 피부 상태에 변화가 있었습니까?','one',['긍정적인 변화가 느껴짐','특별한 변화가 없음','오히려 불편함이 증가함','잘 모르겠음'],{r:1}),
+Q('q10',10,'긍정적인 변화가 있었다면 어떤 부분입니까?','multi',['피부 건조함 및 당김 감소','피부 보습감 개선','피부 붉은기 완화 체감','피부 편안함 및 진정 체감','피부결 개선 체감','해당 없음','기타'],{r:1,h:'복수 선택',ex:'해당 없음'}),
+Q('q11',11,'가장 만족스러웠던 제품은 무엇입니까?','one',[...PR,'특별히 없음'],{r:1}),
+Q('q12',12,'향후 지속적으로 사용하고 싶은 제품은 무엇입니까?','one',[...PR,'없음'],{r:1}),
+Q('q13',13,'제품에 대한 종합 의견 및 개선사항','text',0,{h:'선택'})];
+
+[...A,...B,...C].forEach((d,i)=>d.n=i+1);
+function q(d,p=''){
+  const nm=p+d.k;
+  const body=d.type==='line'
+    ?`<input class="line txt" name="${nm}" type="text" autocomplete="off">`
+    :d.type==='text'
+    ?`<textarea class="txt" name="${nm}" rows="4"></textarea>`
+    :`<div class="opts">${d.o.map(o=>`<label class="opt"><input type="${d.type==='one'?'radio':'checkbox'}" name="${nm}" value="${o}"><span>${o}</span></label>`).join('')}</div>`
+      +(d.o.includes('기타')?`<input class="other" name="${nm}_other" placeholder="기타 내용을 적어 주세요" hidden>`:'');
+  return `<fieldset data-type="${d.type}"${d.ex?` data-ex="${d.ex}"`:''}${d.r?' data-req':''}><legend><b>${d.n}.</b>${d.t}${d.h?`<small>${d.h}</small>`:''}</legend>${body}</fieldset>`;
+}
+const sec=(no,t,sub,inner)=>`<section class="sec"><h2><span>${no}</span>${t}</h2>${sub?`<p class="sub">${sub}</p>`:''}${inner}</section>`;
+const f=document.getElementById('f');
+f.innerHTML=
+  sec('01','평가자 기본 정보','',A.map(d=>q(d)).join(''))+
+  sec('02','제품별 사용감 평가','사용해 본 제품의 탭을 눌러 같은 문항에 답해 주세요.',
+    `<div class="tabs" role="tablist">${PR.map((p,i)=>`<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${p}<small></small></button>`).join('')}</div>`+
+    PR.map((p,i)=>`<div class="panel" role="tabpanel" data-i="${i}"${i?' hidden':''}><h3>${p} 평가</h3>${B.map(d=>q(d,'p'+i+'_')).join('')}</div>`).join(''))+
+  sec('03','4주 사용 후 종합 평가','',C.map(d=>q(d)).join(''))+
+  '<div class="bar"><p id="prog"></p><button class="btn" type="submit">응답 제출</button></div>';
+
+const tabs=[...f.querySelectorAll('.tabs button')];
+const ok=fs=>fs.querySelector('.txt')?fs.querySelector('.txt').value.trim()!=='':!!fs.querySelector('input:checked');
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function upd(){
+  const r=[...f.querySelectorAll('fieldset[data-req]')];
+  document.getElementById('prog').textContent=`필수 문항 ${r.filter(ok).length}/${r.length} 완료`;
+  PR.forEach((p,i)=>{
+    const c=[...f.querySelectorAll(`.panel[data-i="${i}"] fieldset`)];
+    const n=c.filter(ok).length;
+    tabs[i].querySelector('small').textContent=n?`${n}/${c.length}`:'';
+  });
+}
+f.addEventListener('change',e=>{
+  const i=e.target,fs=i.closest('fieldset');
+  if(!fs)return;
+  if(i.type==='checkbox'&&fs.dataset.ex&&i.checked){
+    fs.querySelectorAll('input[type=checkbox]').forEach(x=>{
+      if(x!==i&&((i.value===fs.dataset.ex)||x.value===fs.dataset.ex))x.checked=false;
+    });
+  }
+  const oth=fs.querySelector('.other');
+  if(oth)oth.hidden=![...fs.querySelectorAll('input:checked')].some(x=>x.value==='기타');
+  fs.classList.remove('miss');
+  upd();
+});
+f.addEventListener('input',e=>{if(e.target.classList.contains('txt')){e.target.closest('fieldset').classList.remove('miss');upd()}});
+tabs.forEach(b=>b.addEventListener('click',()=>{
+  tabs.forEach(t=>t.setAttribute('aria-selected',t===b));
+  f.querySelectorAll('.panel').forEach(p=>p.hidden=p.dataset.i!==b.dataset.i);
+}));
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  f.querySelectorAll('.miss').forEach(x=>x.classList.remove('miss'));
+  const m=[...f.querySelectorAll('fieldset[data-req]')].filter(x=>!ok(x));
+  if(m.length){
+    m.forEach(x=>x.classList.add('miss'));
+    m[0].scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});
+    return;
+  }
+  f.hidden=true;
+  document.getElementById('intro').hidden=true;
+  document.getElementById('doneBox').hidden=false;
+  scrollTo(0,0);
+});
+upd();
+</script>
+</body>
+</html>
