@@ -72,9 +72,9 @@ fieldset.miss::after{content:"이 문항에 답해 주세요.";display:block;mar
 <h2>품평에 참여해 주셔서 감사합니다.</h2>
 <p>설문은 세 부분으로 이루어져 있습니다.</p>
 <ul>
-<li><b>평가자 기본 정보</b>: 소속, 이름, 연령대, 피부 타입, 평소 피부 고민</li>
+<li><b>평가자 기본 정보</b>: 이름, 성별, 연령대, 피부 타입, 평소 피부 고민</li>
 <li><b>제품별 사용감 평가</b>: 제품마다 흡수감, 끈적임, 보습감, 불편사항</li>
-<li><b>4주 사용 후 종합 평가</b>: 피부 변화와 만족도</li>
+<li><b>2주 사용 후 종합 평가</b>: 피부 변화와 만족도</li>
 </ul>
 <p class="note">좋은 점만큼 아쉬운 점이 중요합니다. 느낀 그대로 솔직하게 답해 주세요. 써 보지 않은 제품은 비워 두어도 됩니다.</p>
 <p><b>응답 기준</b>: 각 문항에서 사용 경험과 가장 가까운 항목을 선택해 주세요.</p>
@@ -89,8 +89,8 @@ fieldset.miss::after{content:"이 문항에 답해 주세요.";display:block;mar
 const PR=['프라임워터','세럼','크림'];
 const Q=(k,n,t,type,o,x={})=>({k,n,t,type,o,...x});
 const A=[
-Q('dept',0,'소속 부서를 입력해 주세요.','line',0,{r:1}),
 Q('name',0,'이름을 입력해 주세요.','line',0,{r:1}),
+Q('gender',0,'성별을 선택해 주세요.','one',['여성','남성','응답하지 않음'],{r:1}),
 Q('age',0,'연령대를 선택해 주세요.','one',['20대','30대','40대','50대 이상'],{r:1}),
 Q('q1',1,'본인의 피부 타입은 무엇입니까?','one',['건성','지성','복합성','중성','잘 모르겠음'],{r:1}),
 Q('q2',2,'평소 피부 고민은 무엇입니까?','multi',['건조함 및 피부 당김','피부 붉은기','민감함 및 자극','과도한 유분','피부 트러블','피부결','특별한 고민 없음'],{r:1,h:'복수 선택',ex:'특별한 고민 없음'})];
@@ -126,7 +126,7 @@ f.innerHTML=
   sec('02','제품별 사용감 평가','사용해 본 제품의 탭을 눌러 같은 문항에 답해 주세요.',
     `<div class="tabs" role="tablist">${PR.map((p,i)=>`<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${p}<small></small></button>`).join('')}</div>`+
     PR.map((p,i)=>`<div class="panel" role="tabpanel" data-i="${i}"${i?' hidden':''}><h3>${p} 평가</h3>${B.map(d=>q(d,'p'+i+'_')).join('')}</div>`).join(''))+
-  sec('03','4주 사용 후 종합 평가','',C.map(d=>q(d)).join(''))+
+  sec('03','2주 사용 후 종합 평가','',C.map(d=>q(d)).join(''))+
   '<div class="bar"><p id="prog"></p><button class="btn" type="submit">응답 제출</button></div>';
 
 const tabs=[...f.querySelectorAll('.tabs button')];
