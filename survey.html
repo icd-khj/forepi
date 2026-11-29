@@ -47,7 +47,8 @@ textarea,.other,.line{width:100%;font:inherit;padding:12px 14px;border:1px solid
 fieldset.miss{border-top-color:var(--err)}
 fieldset.miss legend{color:var(--err)}
 fieldset.miss::after{content:"이 문항에 답해 주세요.";display:block;margin-top:10px;color:var(--err);font-size:14px}
-.panel h3{font-size:18px;margin:24px 0 0}
+.panel{margin:2px 0 14px 10px;padding-left:16px;border-left:3px solid var(--accent)}
+.panel h3{font-size:18px;margin:8px 0 0}
 .bar{margin-top:40px;padding-top:24px;border-top:2px solid var(--ink);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .bar p{margin:0;color:var(--mute)}
 .btn{font:inherit;font-weight:700;padding:14px 28px;border:0;border-radius:999px;background:var(--accent);color:var(--on);cursor:pointer}
@@ -87,7 +88,7 @@ const PR=['프라임워터','세럼','크림'];
 const Q=(k,n,t,type,o,x={})=>({k,n,t,type,o,...x});
 const A=[
 Q('name',0,'이름을 입력해 주세요.','line',0,{r:1}),
-Q('gender',0,'성별을 선택해 주세요.','one',['여성','남성','응답하지 않음'],{r:1}),
+Q('gender',0,'성별을 선택해 주세요.','one',['여성','남성'],{r:1}),
 Q('age',0,'연령대를 선택해 주세요.','one',['20대','30대','40대','50대 이상'],{r:1}),
 Q('q1',1,'본인의 피부 타입은 무엇입니까?','one',['건성','지성','복합성','중성','잘 모르겠음'],{r:1}),
 Q('q2',2,'평소 피부 고민은 무엇입니까?','multi',['건조함 및 피부 당김','피부 붉은기','민감함 및 자극','과도한 유분','피부 트러블','피부결','특별한 고민 없음'],{r:1,h:'복수 선택',ex:'특별한 고민 없음'})];
@@ -122,8 +123,7 @@ const f=document.getElementById('f');
 f.innerHTML=
   sec('01','평가자 기본 정보','',A.map(d=>q(d)).join(''))+
   sec('02','제품별 사용감 평가','사용해 본 제품을 선택하면 해당 제품의 문항이 나타납니다.',
-    q(USED)+
-    PR.map((p,i)=>`<div class="panel" data-i="${i}" hidden><h3>${p} 평가</h3>${B.map(d=>q(d,'p'+i+'_')).join('')}</div>`).join(''))+
+    `<fieldset data-type="multi" data-req><legend><b>${USED.n}.</b>${USED.t}<small>${USED.h}</small></legend><div class="opts">${PR.map((p,i)=>`<label class="opt"><input type="checkbox" name="used" value="${p}"><span>${p}</span></label><div class="panel" data-i="${i}" hidden><h3>${p} 평가</h3>${B.map(d=>q(d,'p'+i+'_')).join('')}</div>`).join('')}</div></fieldset>`)+
   sec('03','2주 사용 후 종합 평가','',C.map(d=>q(d)).join(''))+
   '<div class="bar"><p id="prog"></p><button class="btn" type="submit">응답 제출</button></div>';
 
@@ -132,7 +132,8 @@ function sync(){
   const on=[...f.querySelectorAll('input[name="used"]')].map(x=>x.checked);
   f.querySelectorAll('.panel').forEach((pn,i)=>{pn.hidden=!on[i];pn.querySelectorAll('input,textarea').forEach(x=>x.disabled=!on[i])});
 }
-const ok=fs=>fs.querySelector('.txt')?fs.querySelector('.txt').value.trim()!=='':!!fs.querySelector('input:checked');
+const own=(fs,sel)=>[...fs.querySelectorAll(sel)].filter(x=>x.closest('fieldset')===fs);
+const ok=fs=>{const t=own(fs,'.txt')[0];return t?t.value.trim()!=='':own(fs,'input:checked').length>0};
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function upd(){
@@ -142,6 +143,7 @@ function upd(){
 f.addEventListener('change',e=>{
   const i=e.target,fs=i.closest('fieldset');
   if(!fs)return;
+  if(i.name==='used'){fs.classList.remove('miss');sync();upd();return}
   if(i.type==='checkbox'&&fs.dataset.ex&&i.checked){
     fs.querySelectorAll('input[type=checkbox]').forEach(x=>{
       if(x!==i&&((i.value===fs.dataset.ex)||x.value===fs.dataset.ex))x.checked=false;
@@ -150,7 +152,6 @@ f.addEventListener('change',e=>{
   const oth=fs.querySelector('.other');
   if(oth)oth.hidden=![...fs.querySelectorAll('input:checked')].some(x=>x.value==='기타');
   fs.classList.remove('miss');
-  if(i.name==='used')sync();
   upd();
 });
 f.addEventListener('input',e=>{if(e.target.classList.contains('txt')){e.target.closest('fieldset').classList.remove('miss');upd()}});
