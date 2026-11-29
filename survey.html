@@ -86,6 +86,8 @@ fieldset.miss::after{content:"이 문항에 답해 주세요.";display:block;mar
 </div>
 </main>
 <script>
+// 구글 앱스 스크립트 웹앱 주소(…/exec)를 따옴표 안에 붙여넣으세요. 비어 있으면 전송 없이 화면만 넘어갑니다.
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxvwkU63-GHj778YLAE7KQ4cQ_Wq0vvxtE_sL__9R5PyJr1YaCC2pGj90vGfyiESl1X/exec';
 const PR=['프라임워터','세럼','크림'];
 const Q=(k,n,t,type,o,x={})=>({k,n,t,type,o,...x});
 const A=[
@@ -160,7 +162,7 @@ tabs.forEach(b=>b.addEventListener('click',()=>{
   tabs.forEach(t=>t.setAttribute('aria-selected',t===b));
   f.querySelectorAll('.panel').forEach(p=>p.hidden=p.dataset.i!==b.dataset.i);
 }));
-f.addEventListener('submit',e=>{
+f.addEventListener('submit',async e=>{
   e.preventDefault();
   f.querySelectorAll('.miss').forEach(x=>x.classList.remove('miss'));
   const m=[...f.querySelectorAll('fieldset[data-req]')].filter(x=>!ok(x));
@@ -168,6 +170,19 @@ f.addEventListener('submit',e=>{
     m.forEach(x=>x.classList.add('miss'));
     m[0].scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});
     return;
+  }
+  const btn=f.querySelector('.btn');
+  if(ENDPOINT){
+    btn.disabled=true;btn.textContent='전송 중…';
+    const d={},fd=new FormData(f);
+    for(const k of new Set(fd.keys()))d[k]=fd.getAll(k).join(', ');
+    try{
+      await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+    }catch(err){
+      btn.disabled=false;btn.textContent='응답 제출';
+      document.getElementById('prog').textContent='전송에 실패했습니다. 네트워크를 확인하고 다시 눌러 주세요.';
+      return;
+    }
   }
   f.hidden=true;
   document.getElementById('intro').hidden=true;
