@@ -84,7 +84,7 @@ li{padding:6px 0;border-bottom:1px dashed var(--line)}li small{display:block}
 // 구글 앱스 스크립트 웹앱 주소(설문 파일과 같은 주소)
 const ENDPOINT='https://script.google.com/macros/s/AKfycbxvwkU63-GHj778YLAE7KQ4cQ_Wq0vvxtE_sL__9R5PyJr1YaCC2pGj90vGfyiESl1X/exec';
 const PR=['프라임워터','세럼','크림'];
-const O={g:['여성','남성','응답하지 않음'],a:['20대','30대','40대','50대 이상'],s:['건성','지성','복합성','중성','잘 모르겠음'],
+const O={g:['여성','남성'],a:['20대','30대','40대','50대 이상'],s:['건성','지성','복합성','중성','잘 모르겠음'],
 c:['건조함 및 피부 당김','피부 붉은기','민감함 및 자극','과도한 유분','피부 트러블','피부결','특별한 고민 없음'],
 abs:['빠르게 흡수됨','적당한 속도로 흡수됨','흡수가 느리거나 피부에 남는 느낌'],
 sti:['거의 느껴지지 않음','약간 있으나 불편하지 않음','끈적임으로 인해 사용이 불편함'],
@@ -159,7 +159,7 @@ $('#rf').onclick=()=>{if($('#demoNote').hidden){let k='';try{k=sessionStorage.ge
 $('#demoBtn').onclick=()=>{
   const r=a=>a[Math.random()*a.length|0],w=(a,p)=>Math.random()<p?a[0]:Math.random()<.6?a[1]:a[2];
   const rows=Array.from({length:30},(_,i)=>{
-    const o={'제출시각':`2026-11-${String(20+i%9).padStart(2,'0')} 10:${String(i).padStart(2,'0')}:00`,'이름':'샘플'+(i+1),'성별':w(O.g,.55),'연령대':r(O.a),'피부 타입':r(O.s),'평소 피부 고민':[...new Set([r(O.c),r(O.c)])].join(', ')};
+    const o={'제출시각':`2026-11-${String(20+i%9).padStart(2,'0')} 10:${String(i).padStart(2,'0')}:00`,'이름':'샘플'+(i+1),'성별':r(O.g),'연령대':r(O.a),'피부 타입':r(O.s),'평소 피부 고민':[...new Set([r(O.c),r(O.c)])].join(', ')};
     PR.forEach(p=>{o[p+' 흡수감']=w(O.abs,.5);o[p+' 끈적임']=w(O.sti,.5);o[p+' 보습감']=w(O.moi,.45);o[p+' 불편사항']=Math.random()<.8?'없음':r(O.dis.slice(1));o[p+' 좋았던 점']=Math.random()<.4?'가볍게 발려요':'';o[p+' 아쉬웠던 점']=Math.random()<.3?'향이 조금 강해요':''});
     o['피부 상태 변화']=w(O.q9,.6);o['긍정적 변화 부분']=r(O.pc);o['가장 만족스러운 제품']=r(PR);o['지속 사용 희망 제품']=r(PR);o['종합 의견 및 개선사항']=i%5?'':'용기 사용이 편해요';
     return o});
