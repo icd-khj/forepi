@@ -47,11 +47,6 @@ textarea,.other,.line{width:100%;font:inherit;padding:12px 14px;border:1px solid
 fieldset.miss{border-top-color:var(--err)}
 fieldset.miss legend{color:var(--err)}
 fieldset.miss::after{content:"이 문항에 답해 주세요.";display:block;margin-top:10px;color:var(--err);font-size:14px}
-.tabs{display:flex;gap:4px;margin-top:16px;border-bottom:1px solid var(--line);overflow-x:auto}
-.tabs button{font:inherit;font-weight:500;padding:12px 16px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);cursor:pointer;white-space:nowrap}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
-.tabs button:focus-visible{outline:3px solid var(--accent)}
-.tabs small{margin-left:6px;color:var(--accent)}
 .panel h3{font-size:18px;margin:24px 0 0}
 .bar{margin-top:40px;padding-top:24px;border-top:2px solid var(--ink);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .bar p{margin:0;color:var(--mute)}
@@ -76,7 +71,7 @@ fieldset.miss::after{content:"이 문항에 답해 주세요.";display:block;mar
 <li><b>제품별 사용감 평가</b>: 제품마다 흡수감, 끈적임, 보습감, 불편사항</li>
 <li><b>2주 사용 후 종합 평가</b>: 피부 변화와 만족도</li>
 </ul>
-<p class="note">좋은 점만큼 아쉬운 점이 중요합니다. 느낀 그대로 솔직하게 답해 주세요. 써 보지 않은 제품은 비워 두어도 됩니다.</p>
+<p class="note">좋은 점만큼 아쉬운 점이 중요합니다. 느낀 그대로 솔직하게 답해 주세요. 써 보지 않은 제품은 선택하지 않으면 됩니다.</p>
 <p><b>응답 기준</b>: 각 문항에서 사용 경험과 가장 가까운 항목을 선택해 주세요.</p>
 </div>
 <form id="f" novalidate></form>
@@ -97,10 +92,10 @@ Q('age',0,'연령대를 선택해 주세요.','one',['20대','30대','40대','50
 Q('q1',1,'본인의 피부 타입은 무엇입니까?','one',['건성','지성','복합성','중성','잘 모르겠음'],{r:1}),
 Q('q2',2,'평소 피부 고민은 무엇입니까?','multi',['건조함 및 피부 당김','피부 붉은기','민감함 및 자극','과도한 유분','피부 트러블','피부결','특별한 고민 없음'],{r:1,h:'복수 선택',ex:'특별한 고민 없음'})];
 const B=[
-Q('q3',3,'제품 사용 시 흡수감은 어떠했습니까?','one',['빠르게 흡수됨','적당한 속도로 흡수됨','흡수가 느리거나 피부에 남는 느낌']),
-Q('q4',4,'제품 사용 후 끈적임은 어떠했습니까?','one',['거의 느껴지지 않음','약간 있으나 불편하지 않음','끈적임으로 인해 사용이 불편함']),
-Q('q5',5,'제품 사용 후 보습감은 어떠했습니까?','one',['충분한 보습감이 느껴짐','적당한 보습감이 느껴짐','보습감이 부족하게 느껴짐']),
-Q('q6',6,'제품 사용 중 피부 불편사항이 있었습니까?','multi',['없음','따가움','가려움','붉은기','피부 당김','트러블','기타'],{h:'복수 선택',ex:'없음'}),
+Q('q3',3,'제품 사용 시 흡수감은 어떠했습니까?','one',['빠르게 흡수됨','적당한 속도로 흡수됨','흡수가 느리거나 피부에 남는 느낌'],{r:1}),
+Q('q4',4,'제품 사용 후 끈적임은 어떠했습니까?','one',['거의 느껴지지 않음','약간 있으나 불편하지 않음','끈적임으로 인해 사용이 불편함'],{r:1}),
+Q('q5',5,'제품 사용 후 보습감은 어떠했습니까?','one',['충분한 보습감이 느껴짐','적당한 보습감이 느껴짐','보습감이 부족하게 느껴짐'],{r:1}),
+Q('q6',6,'제품 사용 중 피부 불편사항이 있었습니까?','multi',['없음','따가움','가려움','붉은기','피부 당김','트러블','기타'],{r:1,h:'복수 선택',ex:'없음'}),
 Q('q7',7,'제품 사용 시 좋았던 점','text',0,{h:'선택'}),
 Q('q8',8,'제품 사용 시 아쉬웠던 점','text',0,{h:'선택'})];
 const C=[
@@ -110,7 +105,8 @@ Q('q11',11,'가장 만족스러웠던 제품은 무엇입니까?','one',[...PR,'
 Q('q12',12,'향후 지속적으로 사용하고 싶은 제품은 무엇입니까?','one',[...PR,'없음'],{r:1}),
 Q('q13',13,'제품에 대한 종합 의견 및 개선사항','text',0,{h:'선택'})];
 
-[...A,...B,...C].forEach((d,i)=>d.n=i+1);
+const USED=Q('used',0,'사용해 본 제품을 모두 선택해 주세요.','multi',PR,{r:1,h:'복수 선택'});
+[...A,USED,...B,...C].forEach((d,i)=>d.n=i+1);
 function q(d,p=''){
   const nm=p+d.k;
   const body=d.type==='line'
@@ -125,24 +121,23 @@ const sec=(no,t,sub,inner)=>`<section class="sec"><h2><span>${no}</span>${t}</h2
 const f=document.getElementById('f');
 f.innerHTML=
   sec('01','평가자 기본 정보','',A.map(d=>q(d)).join(''))+
-  sec('02','제품별 사용감 평가','사용해 본 제품의 탭을 눌러 같은 문항에 답해 주세요.',
-    `<div class="tabs" role="tablist">${PR.map((p,i)=>`<button type="button" role="tab" aria-selected="${!i}" data-i="${i}">${p}<small></small></button>`).join('')}</div>`+
-    PR.map((p,i)=>`<div class="panel" role="tabpanel" data-i="${i}"${i?' hidden':''}><h3>${p} 평가</h3>${B.map(d=>q(d,'p'+i+'_')).join('')}</div>`).join(''))+
+  sec('02','제품별 사용감 평가','사용해 본 제품을 선택하면 해당 제품의 문항이 나타납니다.',
+    q(USED)+
+    PR.map((p,i)=>`<div class="panel" data-i="${i}" hidden><h3>${p} 평가</h3>${B.map(d=>q(d,'p'+i+'_')).join('')}</div>`).join(''))+
   sec('03','2주 사용 후 종합 평가','',C.map(d=>q(d)).join(''))+
   '<div class="bar"><p id="prog"></p><button class="btn" type="submit">응답 제출</button></div>';
 
-const tabs=[...f.querySelectorAll('.tabs button')];
+const reqs=()=>[...f.querySelectorAll('fieldset[data-req]')].filter(x=>!x.closest('[hidden]'));
+function sync(){
+  const on=[...f.querySelectorAll('input[name="used"]')].map(x=>x.checked);
+  f.querySelectorAll('.panel').forEach((pn,i)=>{pn.hidden=!on[i];pn.querySelectorAll('input,textarea').forEach(x=>x.disabled=!on[i])});
+}
 const ok=fs=>fs.querySelector('.txt')?fs.querySelector('.txt').value.trim()!=='':!!fs.querySelector('input:checked');
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function upd(){
-  const r=[...f.querySelectorAll('fieldset[data-req]')];
+  const r=reqs();
   document.getElementById('prog').textContent=`필수 문항 ${r.filter(ok).length}/${r.length} 완료`;
-  PR.forEach((p,i)=>{
-    const c=[...f.querySelectorAll(`.panel[data-i="${i}"] fieldset`)];
-    const n=c.filter(ok).length;
-    tabs[i].querySelector('small').textContent=n?`${n}/${c.length}`:'';
-  });
 }
 f.addEventListener('change',e=>{
   const i=e.target,fs=i.closest('fieldset');
@@ -155,17 +150,14 @@ f.addEventListener('change',e=>{
   const oth=fs.querySelector('.other');
   if(oth)oth.hidden=![...fs.querySelectorAll('input:checked')].some(x=>x.value==='기타');
   fs.classList.remove('miss');
+  if(i.name==='used')sync();
   upd();
 });
 f.addEventListener('input',e=>{if(e.target.classList.contains('txt')){e.target.closest('fieldset').classList.remove('miss');upd()}});
-tabs.forEach(b=>b.addEventListener('click',()=>{
-  tabs.forEach(t=>t.setAttribute('aria-selected',t===b));
-  f.querySelectorAll('.panel').forEach(p=>p.hidden=p.dataset.i!==b.dataset.i);
-}));
 f.addEventListener('submit',async e=>{
   e.preventDefault();
   f.querySelectorAll('.miss').forEach(x=>x.classList.remove('miss'));
-  const m=[...f.querySelectorAll('fieldset[data-req]')].filter(x=>!ok(x));
+  const m=reqs().filter(x=>!ok(x));
   if(m.length){
     m.forEach(x=>x.classList.add('miss'));
     m[0].scrollIntoView({behavior:rm?'auto':'smooth',block:'center'});
@@ -189,6 +181,7 @@ f.addEventListener('submit',async e=>{
   document.getElementById('doneBox').hidden=false;
   scrollTo(0,0);
 });
+sync();
 upd();
 </script>
 </body>
